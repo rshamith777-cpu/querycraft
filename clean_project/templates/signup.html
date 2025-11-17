@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign up - QueryCraft{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto mt-20">
+  <div class="bg-slate-800 p-6 rounded-lg border border-slate-700">
+    <h2 class="text-2xl font-bold mb-4">Create account</h2>
+    <form method="post">
+      <label class="block text-sm text-slate-300">Full name</label>
+      <input name="name" type="text" required class="w-full p-2 rounded mt-1 bg-slate-700 border border-slate-600" />
+      <label class="block text-sm text-slate-300 mt-3">Email</label>
+      <input name="email" type="email" required class="w-full p-2 rounded mt-1 bg-slate-700 border border-slate-600" />
+      <label class="block text-sm text-slate-300 mt-3">Password</label>
+      <input name="password" type="password" required class="w-full p-2 rounded mt-1 bg-slate-700 border border-slate-600" />
+      <div class="flex justify-between items-center mt-4">
+        <button type="submit" class="px-4 py-2 bg-emerald-500 rounded text-white">Sign up</button>
+        <a href="{{ url_for('auth.login') }}" class="text-sm text-slate-300">Already have an account?</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Settings - QueryCraft{% endblock %}
+{% block content %}
+<div class="bg-slate-800 p-4 rounded border border-slate-700 max-w-2xl">
+  <h2 class="text-xl font-bold mb-4">Settings</h2>
+  <form method="post" action="#">
+    <div class="mb-4">
+      <label class="block text-sm text-slate-300">Google API Key (not displayed)</label>
+      <div class="text-sm text-slate-400">Key present: {{ 'Yes' if has_key else 'No' }}</div>
+      <div class="mt-2">
+        <p class="text-xs text-slate-500">To change your key, edit your <code class="text-xs bg-slate-700 px-1 rounded">.env</code> or set the environment variable <code>GOOGLE_API_KEY</code>.</p>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

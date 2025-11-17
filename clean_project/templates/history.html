@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}History - QueryCraft{% endblock %}
+{% block content %}
+<div class="bg-slate-800 p-4 rounded border border-slate-700">
+  <h2 class="text-xl font-bold mb-4">Query History</h2>
+  {% set histories = [] %}
+  {% with q = (cycler = None) %}
+  {% endwith %}
+  {# We'll fetch history client-side or server-side - for demo show placeholder #}
+  <div class="text-sm text-slate-400">History is recorded when you run queries. Reload this page to see recent entries. (Demo)</div>
+  <div class="mt-4">
+    <!-- For a real app, you'll query DB server-side and pass to template -->
+  </div>
+</div>
+{% endblock %}

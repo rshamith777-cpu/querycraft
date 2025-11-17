@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Settings - QueryCraft{% endblock %}
+{% block content %}
+<div class="bg-slate-800 p-4 rounded border border-slate-700 max-w-2xl">
+  <h2 class="text-xl font-bold mb-4">Settings</h2>
+
+  <form id="settingsForm" method="post" action="{{ url_for('ui.update_settings') }}">
+    <div class="mb-4">
+      <label class="block text-sm text-slate-300">Google API Key</label>
+      <input id="googleKey" name="google_key" type="text" class="w-full p-2 mt-2 rounded bg-slate-700 border border-slate-600" placeholder="Leave blank for model-only mode" value="">
+      <p class="text-xs text-slate-500 mt-1">Changing this will update the server-side .env (development only).</p>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm text-slate-300">Default sample size</label>
+      <input id="defaultSample" name="default_sample" type="number" class="w-32 p-2 mt-2 rounded bg-slate-700 border border-slate-600" value="200" min="1">
+      <p class="text-xs text-slate-500 mt-1">Controls default sample rows returned by demo generator.</p>
+    </div>
+
+    <div class="mb-4 flex items-center gap-3">
+      <label class="inline-flex items-center">
+        <input id="themeToggle" name="theme" type="checkbox" class="mr-2"> Light theme
+      </label>
+    </div>
+
+    <div class="flex gap-3">
+      <button type="submit" class="px-4 py-2 bg-indigo-600 rounded">Save settings</button>
+      <button type="button" id="clearHistoryBtn" class="px-4 py-2 bg-yellow-600 rounded">Clear history</button>
+      <button type="button" id="deleteAccountBtn" class="px-4 py-2 bg-red-600 rounded">Delete account</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.getElementById('clearHistoryBtn').addEventListener('click', async ()=>{
+    if(!confirm('Clear all your query history?')) return;
+    const resp = await fetch('/settings/clear_history', { method: 'POST' });
+    const data = await resp.json();
+    alert(data.message || 'Done');
+  });
+
+  document.getElementById('deleteAccountBtn').addEventListener('click', async ()=>{
+    if(!confirm('This will delete your account and all history. Continue?')) return;
+    const resp = await fetch('/settings/delete_account', { method: 'POST' });
+    const data = await resp.json();
+    if(resp.ok){
+      alert(data.message || 'Account deleted. You will be logged out.');
+      window.location = '/auth/login';
+    } else {
+      alert(data.error || 'Failed');
+    }
+  });
+
+  // Populate current values via fetch (optional)
+  (async ()=>{
+    try {
+      const res = await fetch('/settings/get');
+      if(res.ok){
+        const j = await res.json();
+        if(j.default_sample) document.getElementById('defaultSample').value = j.default_sample;
+        // google key not filled (security)
+      }
+    }catch(e){}
+  })();
+</script>
+{% endblock %}
